@@ -1,36 +1,91 @@
+<div align="center">
+
 # SOC Analyst Portfolio
 
-**Praharsh Kumar**  
-[GitHub profile](https://github.com/praharshkumar23)  
-**Focus:** SOC Operations · SIEM · Threat Detection · Incident Response · Windows Security · Active Directory / IAM
+### Praharsh Kumar
 
-This repository documents hands-on security monitoring and investigation work completed in a controlled home lab. It is intended to demonstrate how I approach alerts: validate the signal, examine supporting telemetry, build a timeline, assess impact, and state clearly what the evidence does—and does not—prove.
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=900&color=38BDF8&center=true&vCenter=true&width=850&lines=SOC+Operations+%7C+SIEM+Monitoring;Threat+Detection+%7C+Incident+Response;Windows+Security+%7C+Active+Directory)](https://github.com/DenverCoder1/readme-typing-svg)
 
-> **Portfolio scope:** The projects are lab investigations and detection exercises, not claims of production incident-response experience. Test activity was performed against systems in my own lab. Each project records its own environment and evidence; IP addresses and interface names can differ between investigations as the virtual network configuration changed.
+[![Portfolio Projects](https://img.shields.io/badge/Portfolio-11_Investigations-0A66C2?style=for-the-badge&logo=github)](https://github.com/praharshkumar23/SOC-Analyst-Portfolio)
+![Wazuh](https://img.shields.io/badge/Wazuh-4.14.11-3B82F6?style=for-the-badge)
+![Suricata](https://img.shields.io/badge/Suricata-7.0.3-EF4444?style=for-the-badge)
+![Lab](https://img.shields.io/badge/Environment-Personal_Home_Lab-16A34A?style=for-the-badge)
 
-## At a glance
+[GitHub Profile](https://github.com/praharshkumar23) · [Explore the 11 Projects](#-project-directory)
 
-- **11 documented investigations** across Linux, Windows, network monitoring, phishing simulation, threat intelligence, and Active Directory.
-- **Primary SIEM:** Wazuh 4.14.11.
-- **Network detection:** Suricata 7.0.3, Wireshark, and custom signatures.
-- **Endpoint telemetry:** Sysmon, Windows Security logs, PowerShell Script Block Logging, and Linux authentication logs.
-- **Lab platform:** Oracle VirtualBox with Ubuntu, Kali Linux, Windows 11, and Windows Server 2025.
+</div>
 
-## Investigation workflow
+---
 
-The projects use a repeatable analyst workflow:
+## 👋 About this portfolio
 
-1. Generate or observe a controlled security event.
-2. Confirm that the expected telemetry is collected.
-3. Review the SIEM alert and the underlying event or packet evidence.
-4. Identify affected systems, accounts, processes, network indicators, and timestamps.
-5. Correlate events and reconstruct the available timeline.
-6. Map relevant behaviour to MITRE ATT&CK where appropriate.
-7. Record an evidence-based disposition, limitations, and recommended next steps.
+This repository documents hands-on security monitoring and investigation work completed in my **personal cybersecurity home lab**.
 
-I distinguish a detection from a confirmed compromise. For example, a failed login, a suspicious HTTP request, or a privileged-group alert can be a valid detection without proving that an account or system was compromised.
+The focus is on the investigation process—not just the tools. Across these projects, I generate controlled security events, validate the telemetry, review alerts, correlate evidence, build timelines, assess impact, and document what the available evidence does and does not prove.
 
-## Lab environment
+> [!IMPORTANT]
+> **Portfolio scope:** These are lab investigations and detection exercises, not claims of production incident-response experience. Testing was performed against systems in my own lab. Each project documents its own environment and evidence; IP addresses and network interfaces may differ between investigations as the virtual network configuration changed.
+
+## 📌 Portfolio at a glance
+
+| Area | Details |
+|---|---|
+| **Documented projects** | 11 practical investigations |
+| **Primary SIEM** | Wazuh 4.14.11 |
+| **Network monitoring** | Suricata 7.0.3 and Wireshark |
+| **Endpoint telemetry** | Sysmon, Windows Security logs, PowerShell Script Block Logging, Linux authentication logs |
+| **Identity monitoring** | Windows Server 2025 Active Directory |
+| **Lab platform** | Oracle VirtualBox |
+| **Operating systems** | Ubuntu 24.04.5 LTS, Kali Linux, Windows 11, Windows Server 2025 |
+
+## 🧭 Project directory
+
+Each project links to its own documentation, including the lab setup, test procedure, detection logic, investigation notes, and available evidence.
+
+| # | Project | What it demonstrates | Main detection / evidence |
+|:--:|---|---|---|
+| **01** | [SSH Brute-Force Detection](01-ssh-bruteforce-detection/README.md) | Linux authentication monitoring, event correlation, and timeline reconstruction | Wazuh Rules **5760** and **5715**; /var/log/auth.log |
+| **02** | [Privileged Activity and Failed Sudo Authentication](02-privilege-escalation/README.md) | Sudo monitoring and failed privileged-authentication analysis | Wazuh Rules **5402**, **5503**, and **5404** |
+| **03** | [File Integrity Monitoring](03-file-integrity-monitoring/README.md) | Detection of file creation, modification, and deletion | Wazuh FIM; Rules **550**, **554**, and **553** |
+| **04** | [Network Security Monitoring](04-network-security-monitoring/README.md) | Packet analysis, TCP SYN scan detection, and SIEM integration | Wireshark, Suricata SID **1000001**, Wazuh Rule **86601** |
+| **05** | [Suricata HTTP Path Traversal Detection](05-suricata-ids/README.md) | Custom HTTP inspection rule with positive and negative testing | Suricata SID **1000002**; Wazuh Rule **86601** |
+| **06** | [Windows Sysmon Detection Engineering](06-windows-sysmon-detection/README.md) | Process-creation telemetry and custom Wazuh rule validation | Sysmon Event ID **1**; Wazuh Rule **100100** |
+| **07** | [GoPhish Phishing Detection](07-gophish-phishing-detection/README.md) | Controlled phishing simulation monitoring and email-event analysis | GoPhish, Mailpit, Wazuh Rules **100201** and **100202** |
+| **08** | [Threat Intelligence and IOC Hunting](08-threat-intelligence-ioc-hunting/README.md) | IOC list creation, matching, and alert investigation | Controlled test IOC; Wazuh Rule **100301** |
+| **09** | [Windows Security Event Monitoring](09-windows-security-event-monitoring/README.md) | Account lifecycle monitoring and Windows event analysis | Event IDs **4720**, **4725**, and **4726** |
+| **10** | [Windows Incident Response and Forensics](10-windows-incident-response-forensics/README.md) | PowerShell logging, endpoint telemetry validation, and timeline analysis | Sysmon Event ID **1**; PowerShell Event ID **4104**; Wazuh Rule **92027** |
+| **11** | [Active Directory Security Monitoring](11-active-directory-security-monitoring/README.md) | Identity lifecycle, group-membership auditing, and privileged-group monitoring | Event IDs **4720**, **4722**, **4738**, **4726**, **4728**, and **4729**; Rule **100501** |
+
+## 🏗️ Home lab architecture
+
+The following diagram shows the high-level telemetry flow used across the lab. Individual project documentation contains the exact topology, monitored interfaces, host addresses, and log sources used for that investigation.
+
+~~~mermaid
+flowchart TB
+    subgraph ENDPOINTS["Lab endpoints"]
+        L["Ubuntu / Linux<br/>Authentication and sudo logs"]
+        W["Windows 11 / Server 2025<br/>Security, Sysmon and PowerShell logs"]
+    end
+
+    subgraph TEST["Controlled test activity"]
+        K["Kali Linux<br/>Network scans and HTTP tests"]
+        P["Project-specific test events"]
+    end
+
+    S["Wazuh Agent / Manager<br/>Suricata network monitoring"]
+    I["Wazuh Indexer<br/>Event storage and search"]
+    D["Wazuh Dashboard<br/>Alert review and investigation"]
+
+    L --> S
+    W --> S
+    K --> S
+    P --> L
+    P --> W
+    S --> I
+    I --> D
+~~~
+
+### Core lab components
 
 | Component | Technology / role |
 |---|---|
@@ -43,79 +98,86 @@ I distinguish a detection from a confirmed compromise. For example, a failed log
 | Network monitoring | Suricata 7.0.3 and Wireshark |
 | Virtualisation | Oracle VirtualBox |
 
-### High-level data flow
+## 🔎 Investigation methodology
 
-```text
-Linux / Windows endpoints                 Kali test workstation
-  - Linux auth logs                        - Controlled test activity
-  - Windows Security / Sysmon              - Network scan / HTTP tests
-  - PowerShell Operational logs                         |
-             |                                          |
-             +--------------- telemetry ---------------+
-                                |
-                         Wazuh / Suricata
-                                |
-                         EVE JSON / alerts
-                                |
-                         Wazuh Indexer
-                                |
-                         Wazuh Dashboard
-```
+I use a repeatable workflow to investigate activity and avoid treating every alert as a confirmed incident.
 
-The exact topology, monitored interface, host addresses, and log sources are documented separately in each investigation. Do not assume that an interface or IP address from one project applies to another project or to the current lab configuration.
+1. **Generate or observe** a controlled security event.
+2. **Validate telemetry** and confirm that the expected event was collected.
+3. **Review the alert** alongside the underlying log, event, or packet evidence.
+4. **Identify context** such as affected systems, accounts, processes, network indicators, and timestamps.
+5. **Correlate events** and reconstruct the available timeline.
+6. **Map behaviour** to MITRE ATT&CK where the evidence supports the mapping.
+7. **Document the outcome** with an evidence-based assessment, limitations, and recommended next steps.
 
-## Investigations
+> **Analyst principle:** A detection is not automatically proof of compromise. A failed login, suspicious HTTP request, or privileged-group alert may be worth investigating without proving that an account or system was compromised.
 
-| # | Investigation | What it demonstrates | Evidence / detection focus |
-|---:|---|---|---|
-| 01 | [SSH Brute-Force Detection](01-ssh-bruteforce-detection/README.md) | Linux authentication monitoring, event correlation, and timeline reconstruction | Wazuh Rules 5760 and 5715; `/var/log/auth.log` |
-| 02 | [Privileged Activity and Failed Sudo Authentication](02-privilege-escalation/README.md) | Sudo monitoring and failed privileged authentication analysis | Wazuh Rules 5402, 5503, and 5404 |
-| 03 | [File Integrity Monitoring](03-file-integrity-monitoring/README.md) | Detection of file creation, modification, and deletion | Wazuh FIM; Rules 550, 554, and 553 |
-| 04 | [Network Security Monitoring](04-network-security-monitoring/README.md) | Packet analysis, TCP SYN scan detection, and SIEM integration | Wireshark, Suricata SID 1000001, Wazuh Rule 86601 |
-| 05 | [Suricata HTTP Path Traversal Detection](05-suricata-ids/README.md) | Custom HTTP inspection rule and positive / negative testing | Suricata SID 1000002; Wazuh Rule 86601 |
-| 06 | [Windows Sysmon Detection Engineering](06-windows-sysmon-detection/README.md) | Process-creation telemetry and custom Wazuh rule validation | Sysmon Event ID 1; Wazuh Rule 100100 |
-| 07 | [GoPhish Phishing Detection](07-gophish-phishing-detection/README.md) | Controlled phishing simulation monitoring and email-event analysis | GoPhish, Mailpit, Wazuh Rules 100201 and 100202 |
-| 08 | [Threat Intelligence and IOC Hunting](08-threat-intelligence-ioc-hunting/README.md) | IOC list creation, matching, and alert investigation | Controlled test IOC; Wazuh Rule 100301 |
-| 09 | [Windows Security Event Monitoring](09-windows-security-event-monitoring/README.md) | Account lifecycle monitoring and Windows event analysis | Event IDs 4720, 4725, and 4726 |
-| 10 | [Windows Incident Response and Forensics](10-windows-incident-response-forensics/README.md) | PowerShell logging, endpoint telemetry validation, and timeline analysis | Sysmon Event ID 1; PowerShell Event ID 4104; Wazuh Rule 92027 |
-| 11 | [Active Directory Security Monitoring](11-active-directory-security-monitoring/README.md) | Identity lifecycle, group membership auditing, and privileged-group monitoring | Event IDs 4720, 4722, 4738, 4726, 4728, and 4729; Rule 100501 |
+## 🧰 Skills demonstrated
 
-## Selected technical skills
+<details>
+<summary><strong>🛡️ SOC operations and investigation</strong></summary>
 
-**SOC operations and investigation**
 - Alert triage, event validation, evidence review, and incident disposition.
 - Log analysis, event correlation, and timeline reconstruction.
 - MITRE ATT&CK mapping and analyst response recommendations.
 
-**SIEM and detection engineering**
+</details>
+
+<details>
+<summary><strong>📊 SIEM and detection engineering</strong></summary>
+
 - Wazuh monitoring, agent telemetry, alert investigation, and dashboard searches.
 - Custom Wazuh rules and JSON event ingestion.
-- Suricata signatures, EVE JSON analysis, and network alert validation.
+- Suricata signatures, EVE JSON analysis, and network-alert validation.
 
-**Endpoint and identity security**
+</details>
+
+<details>
+<summary><strong>💻 Endpoint and identity security</strong></summary>
+
 - Linux authentication and sudo activity analysis.
 - Windows Security logs, Sysmon process creation, and PowerShell Script Block Logging.
 - Active Directory users, OUs, security groups, account auditing, and privileged-group monitoring.
 - File Integrity Monitoring and IOC matching.
 
-**Network and email security**
+</details>
+
+<details>
+<summary><strong>🌐 Network and email security</strong></summary>
+
 - Wireshark packet analysis and TCP scan interpretation.
 - HTTP request inspection and path-traversal pattern detection.
 - Controlled phishing simulation monitoring with GoPhish and Mailpit.
 
-## How to review a project
+</details>
 
-Each investigation README contains the relevant lab setup, test method, detection logic, observed results, analyst assessment, limitations, and screenshot evidence where available. Start with Projects 01, 04, 05, 10, and 11 for a representative view of authentication triage, network monitoring, detection engineering, Windows telemetry, and identity security.
+## 🗂️ How to review a project
 
-## Current scope and next steps
+For each investigation, start with its project README. It explains the relevant lab setup, test method, detection logic, observed results, analyst assessment, limitations, and screenshot evidence where available.
 
-This is an evolving learning portfolio. Further work will extend the existing foundations into DNS-focused threat hunting, cloud audit-log monitoring, and Python-assisted SOC workflows. New work will be documented separately rather than retroactively presented as part of these completed investigations.
+For a representative walkthrough, start here:
 
-## Disclaimer
+- [Project 01 — SSH Brute-Force Detection](01-ssh-bruteforce-detection/README.md): authentication triage.
+- [Project 04 — Network Security Monitoring](04-network-security-monitoring/README.md): packet analysis and network alerts.
+- [Project 05 — Suricata HTTP Path Traversal Detection](05-suricata-ids/README.md): custom network detection.
+- [Project 10 — Windows Incident Response and Forensics](10-windows-incident-response-forensics/README.md): Windows telemetry and timeline analysis.
+- [Project 11 — Active Directory Security Monitoring](11-active-directory-security-monitoring/README.md): identity and privileged-group monitoring.
+
+## 🚀 What's next
+
+This is an evolving learning portfolio. Planned extensions include DNS-focused threat hunting, cloud audit-log monitoring, and Python-assisted SOC workflows. New work will be documented separately rather than presented as part of these completed investigations.
+
+## ⚠️ Disclaimer
 
 All testing documented here was conducted in a controlled personal lab for educational and defensive cybersecurity purposes. No unauthorised systems were targeted. Indicators, IP addresses, accounts, and test events are lab artefacts unless a project explicitly states otherwise.
 
 ---
 
-**Portfolio owner:** Praharsh Kumar  
-**Portfolio focus:** SOC Operations | SIEM | Threat Detection | Incident Response | Windows Security | Active Directory / IAM
+<div align="center">
+
+**Praharsh Kumar**  
+[GitHub Profile](https://github.com/praharshkumar23) · [SOC Analyst Portfolio](https://github.com/praharshkumar23/SOC-Analyst-Portfolio)
+
+*SOC Operations · SIEM · Threat Detection · Incident Response · Windows Security · Active Directory / IAM*
+
+</div>
