@@ -11,7 +11,7 @@
 ![Suricata](https://img.shields.io/badge/Suricata-7.0.3-EF4444?style=for-the-badge)
 ![Lab](https://img.shields.io/badge/Environment-Personal_Home_Lab-16A34A?style=for-the-badge)
 
-[GitHub Profile](https://github.com/praharshkumar23) · [Explore the 11 Projects](#-project-directory)
+[GitHub Profile](https://github.com/praharshkumar23) · [Explore the 11 Projects](#project-directory)
 
 </div>
 
@@ -38,6 +38,8 @@ The focus is on the investigation process—not just the tools. Across these pro
 | **Lab platform** | Oracle VirtualBox |
 | **Operating systems** | Ubuntu 24.04.5 LTS, Kali Linux, Windows 11, Windows Server 2025 |
 
+<a id="project-directory"></a>
+
 ## 🧭 Project directory
 
 Each project links to its own documentation, including the lab setup, test procedure, detection logic, investigation notes, and available evidence.
@@ -61,27 +63,23 @@ Each project links to its own documentation, including the lab setup, test proce
 The following diagram shows the high-level telemetry flow used across the lab. Individual project documentation contains the exact topology, monitored interfaces, host addresses, and log sources used for that investigation.
 
 ~~~mermaid
-flowchart TB
-    subgraph ENDPOINTS["Lab endpoints"]
-        L["Ubuntu / Linux<br/>Authentication and sudo logs"]
-        W["Windows 11 / Server 2025<br/>Security, Sysmon and PowerShell logs"]
+flowchart LR
+    subgraph LAB["Personal home lab"]
+        L["Linux endpoints<br/>Authentication and sudo logs"]
+        W["Windows endpoints<br/>Security, Sysmon and PowerShell logs"]
+        K["Kali Linux<br/>Controlled network activity"]
     end
 
-    subgraph TEST["Controlled test activity"]
-        K["Kali Linux<br/>Network scans and HTTP tests"]
-        P["Project-specific test events"]
-    end
-
-    S["Wazuh Agent / Manager<br/>Suricata network monitoring"]
-    I["Wazuh Indexer<br/>Event storage and search"]
+    S["Suricata sensor<br/>Network events / EVE JSON"]
+    M["Wazuh Manager<br/>Agent events and Suricata alerts"]
+    I["Wazuh Indexer<br/>Search and storage"]
     D["Wazuh Dashboard<br/>Alert review and investigation"]
 
-    L --> S
-    W --> S
-    K --> S
-    P --> L
-    P --> W
-    S --> I
+    L --> M
+    W --> M
+    K -->|Test traffic| S
+    S -->|EVE JSON| M
+    M --> I
     I --> D
 ~~~
 
