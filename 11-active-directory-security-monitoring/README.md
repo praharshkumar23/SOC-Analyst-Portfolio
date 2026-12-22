@@ -149,6 +149,12 @@ This was a controlled, single-domain lab environment. The Finance folder screens
 
 This project provided hands-on experience in both IAM administration and SOC monitoring. It demonstrated how Active Directory can manage identities and access while Wazuh provides centralised visibility into identity-related security events. The successful detection of both privileged group addition and removal validates the custom Domain Admins membership alert in this lab.
 
+## Investigation Report
+
+The detailed analyst report documents the work performed, findings, supporting evidence, issues or mistakes identified, result, disposition, and investigation limitations.
+
+[Read Investigation Report 011](./investigation-report.md)
+
 ---
 
 **Portfolio owner:** Praharsh Kumar
