@@ -6,12 +6,12 @@
 
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=900&color=38BDF8&center=true&vCenter=true&width=850&lines=SOC+Operations+%7C+SIEM+Monitoring;Threat+Detection+%7C+Incident+Response;Windows+Security+%7C+Active+Directory)](https://github.com/DenverCoder1/readme-typing-svg)
 
-[![Portfolio Projects](https://img.shields.io/badge/Portfolio-11_Investigations-0A66C2?style=for-the-badge&logo=github)](https://github.com/praharshkumar23/SOC-Analyst-Portfolio)
+[![Portfolio Projects](https://img.shields.io/badge/Portfolio-12_Projects-0A66C2?style=for-the-badge&logo=github)](https://github.com/praharshkumar23/SOC-Analyst-Portfolio)
 ![Wazuh](https://img.shields.io/badge/Wazuh-4.14.11-3B82F6?style=for-the-badge)
 ![Suricata](https://img.shields.io/badge/Suricata-7.0.3-EF4444?style=for-the-badge)
 ![Lab](https://img.shields.io/badge/Environment-Personal_Home_Lab-16A34A?style=for-the-badge)
 
-[GitHub Profile](https://github.com/praharshkumar23) · [Explore the 11 Projects](#project-directory)
+[GitHub Profile](https://github.com/praharshkumar23) · [Explore the 12 Projects](#project-directory)
 
 </div>
 
@@ -19,18 +19,18 @@
 
 ## 👋 About this portfolio
 
-This repository documents hands-on security monitoring and investigation work completed in my **personal cybersecurity home lab**.
+This repository documents my hands-on SOC investigations and security tooling work, including a personal cybersecurity home lab and CloudLog, an offline log triage tool.
 
 The focus is on the investigation process—not just the tools. Across these projects, I generate controlled security events, validate the telemetry, review alerts, correlate evidence, build timelines, assess impact, and document what the available evidence does and does not prove.
 
 > [!IMPORTANT]
-> **Portfolio scope:** These are lab investigations and detection exercises, not claims of production incident-response experience. Testing was performed against systems in my own lab. Each project documents its own environment and evidence; IP addresses and network interfaces may differ between investigations as the virtual network configuration changed.
+> **Portfolio scope:** Projects 01–11 document controlled lab investigations and detection exercises; Project 12 documents CloudLog, a local-first security log triage tool. These are personal lab and software projects, not claims of production incident-response experience. CloudLog's GuardDuty validation used sample findings, not a live AWS deployment. Each lab project documents its own environment and evidence; IP addresses and network interfaces may differ between investigations as the virtual network configuration changed.
 
 ## 📌 Portfolio at a glance
 
 | Area | Details |
 |---|---|
-| **Documented projects** | 11 practical investigations |
+| **Documented projects** | 12 projects: 11 SOC lab investigations and one offline log-triage tool |
 | **Primary SIEM** | Wazuh 4.14.11 |
 | **Network monitoring** | Suricata 7.0.3 and Wireshark |
 | **Endpoint telemetry** | Sysmon, Windows Security logs, PowerShell Script Block Logging, Linux authentication logs |
@@ -57,13 +57,14 @@ Each project links to its own documentation, including the lab setup, test proce
 | **09** | [Windows Security Event Monitoring](09-windows-security-event-monitoring/README.md) | Account lifecycle monitoring and Windows event analysis | Event IDs **4720**, **4725**, and **4726** |
 | **10** | [Windows Incident Response and Forensics](10-windows-incident-response-forensics/README.md) | PowerShell logging, endpoint telemetry validation, and timeline analysis | Sysmon Event ID **1**; PowerShell Event ID **4104**; Wazuh Rule **92027** |
 | **11** | [Active Directory Security Monitoring](11-active-directory-security-monitoring/README.md) | Identity lifecycle, group-membership auditing, and privileged-group monitoring | Event IDs **4720**, **4722**, **4738**, **4726**, **4728**, and **4729**; Rule **100501** |
+| **12** | [CloudLog — Offline Security Log Triage](12-cloudlog-offline-log-triage/README.md) | Multi-format log parsing, MITRE ATT&CK mapping, incident correlation, and analyst-specific custom rules / IOC blocklists / allowlists | Windows/Sysmon, Zeek, GuardDuty sample findings, syslog; 2,000-finding GuardDuty cross-validation |
 
 
 ## 📑 Investigation reports
 
 The project guides describe the lab setup, detection logic, and technical implementation. The separate investigation reports focus on the analyst's work: **what I did, what the evidence showed, issues or mistakes identified, the result and disposition, and the limits of the investigation**.
 
-[Browse all 11 investigation reports](reports/README.md)
+[Browse all 12 investigation reports](reports/README.md)
 
 
 ## 🏗️ Home lab architecture
