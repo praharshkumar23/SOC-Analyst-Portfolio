@@ -86,6 +86,12 @@ A source-IP match alone does not prove malicious intent or system compromise.
 
 This project demonstrates practical IOC list integration, custom Wazuh rule development, SSH log analysis, source-IP correlation, and security alert investigation.
 
+## Investigation Report
+
+The detailed analyst report documents the work performed, findings, supporting evidence, issues or mistakes identified, result, disposition, and investigation limitations.
+
+[Read Investigation Report 008](./reports/investigation-report.md)
+
 ---
 
 **Portfolio owner:** Praharsh Kumar
