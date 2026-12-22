@@ -257,6 +257,12 @@ Network traffic generated from Kali was captured using Wireshark, inspected by S
 
 The exercise demonstrates practical experience with packet analysis, network intrusion detection, SIEM integration, and security event investigation.
 
+## Investigation Report
+
+The detailed analyst report documents the work performed, findings, supporting evidence, issues or mistakes identified, result, disposition, and investigation limitations.
+
+[Read Investigation Report 004](./reports/investigation-report.md)
+
 ---
 
 **Portfolio owner:** Praharsh Kumar
