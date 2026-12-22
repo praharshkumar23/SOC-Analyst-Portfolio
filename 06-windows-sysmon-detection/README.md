@@ -187,6 +187,12 @@ The validation was performed using genuine archived Windows telemetry without bo
 
 **Project status: Completed — custom detection and manager-side alert pipeline validated.**
 
+## Investigation Report
+
+The detailed analyst report documents the work performed, findings, supporting evidence, issues or mistakes identified, result, disposition, and investigation limitations.
+
+[Read Investigation Report 006](./reports/investigation-report.md)
+
 ---
 
 **Portfolio owner:** Praharsh Kumar
