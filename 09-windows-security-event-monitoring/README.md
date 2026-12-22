@@ -202,6 +202,12 @@ Three custom detection rules were implemented, and existing Wazuh rules provided
 
 **Project Status: Completed and Validated.**
 
+## Investigation Report
+
+The detailed analyst report documents the work performed, findings, supporting evidence, issues or mistakes identified, result, disposition, and investigation limitations.
+
+[Read Investigation Report 009](./reports/investigation-report.md)
+
 ---
 
 **Portfolio owner:** Praharsh Kumar
