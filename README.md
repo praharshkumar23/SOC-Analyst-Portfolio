@@ -19,9 +19,9 @@
 
 ## 👋 About this portfolio
 
-This repository documents my hands-on SOC investigations and security tooling work, including a personal cybersecurity home lab and CloudLog, an offline log triage tool.
+This repository documents my hands-on SOC investigations and security tooling work: 11 controlled home-lab investigations and CloudLog, a separate offline log triage application.
 
-The focus is on the investigation process—not just the tools. Across these projects, I generate controlled security events, validate the telemetry, review alerts, correlate evidence, build timelines, assess impact, and document what the available evidence does and does not prove.
+For the lab projects, I generate controlled security events, validate telemetry, review alerts, correlate evidence, and document investigation findings. For CloudLog, I built and tested a multi-format triage tool with explainable detections, event correlation, and optional analyst-configurable rules and IOC lists.
 
 > [!IMPORTANT]
 > **Portfolio scope:** Projects 01–11 document controlled lab investigations and detection exercises; Project 12 documents CloudLog, a local-first security log triage tool. These are personal lab and software projects, not claims of production incident-response experience. CloudLog's GuardDuty validation used sample findings, not a live AWS deployment. Each lab project documents its own environment and evidence; IP addresses and network interfaces may differ between investigations as the virtual network configuration changed.
@@ -37,6 +37,7 @@ The focus is on the investigation process—not just the tools. Across these pro
 | **Identity monitoring** | Windows Server 2025 Active Directory |
 | **Lab platform** | Oracle VirtualBox |
 | **Operating systems** | Ubuntu 24.04.5 LTS, Kali Linux, Windows 11, Windows Server 2025 |
+| **Cloud-log tooling** | CloudLog — local-first multi-format log parsing, triage, correlation, custom rules, and IOC management |
 
 <a id="project-directory"></a>
 
@@ -67,9 +68,9 @@ The project guides describe the lab setup, detection logic, and technical implem
 [Browse all 12 investigation reports](reports/README.md)
 
 
-## 🏗️ Home lab architecture
+## 🏗️ Home lab architecture — Projects 01–11
 
-The following diagram shows the high-level telemetry flow used across the lab. Individual project documentation contains the exact topology, monitored interfaces, host addresses, and log sources used for that investigation.
+The following diagram shows the high-level telemetry flow for the 11 endpoint, network, and identity lab investigations. Project 12, CloudLog, is a separate browser-based log triage application; its processing workflow and screenshots are documented in the [Project 12 guide](12-cloudlog-offline-log-triage/README.md). Individual lab project documentation contains the exact topology, monitored interfaces, host addresses, and log sources used for that investigation.
 
 ~~~mermaid
 flowchart LR
@@ -170,10 +171,11 @@ For a representative walkthrough, start here:
 - [Project 05 — Suricata HTTP Path Traversal Detection](05-suricata-ids/README.md): custom network detection.
 - [Project 10 — Windows Incident Response and Forensics](10-windows-incident-response-forensics/README.md): Windows telemetry and timeline analysis.
 - [Project 11 — Active Directory Security Monitoring](11-active-directory-security-monitoring/README.md): identity and privileged-group monitoring.
+- [Project 12 — CloudLog](12-cloudlog-offline-log-triage/README.md): multi-source log triage, GuardDuty sample-data validation, and analyst-configurable rules and IOCs.
 
 ## 🚀 What's next
 
-This is an evolving learning portfolio. Planned extensions include DNS-focused threat hunting, cloud audit-log monitoring, and Python-assisted SOC workflows. New work will be documented separately rather than presented as part of these completed investigations.
+This is an evolving learning portfolio. A next step for the cloud-log work is to validate additional cloud audit sources, such as CloudTrail, using clearly documented datasets. The current GuardDuty validation in Project 12 uses sample findings; it is not a live AWS deployment. New work will be documented separately rather than presented as completed.
 
 ## ⚠️ Disclaimer
 
