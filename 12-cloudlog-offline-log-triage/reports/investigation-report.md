@@ -44,15 +44,23 @@ The project records:
 - Timeline, attack-chain, evidence-graph, incident-detail, and report-export features.
 - User-managed allow/block lists and custom rules.
 
-## 4. What I did during validation
-
 ### Analyst-configurable detection options
 
-I also documented CloudLog's analyst-specific configuration options. A user can add named keyword or regular-expression rules, test them against the loaded events, import an IOC blocklist, maintain an allowlist of trusted entities, and add supported YARA-subset rules. These options allow detection logic to be tuned to the user's own environment and log sources.
+The application includes a **My rules & IOCs** area so a user can tune the detections to their own environment rather than relying only on the built-in rule set.
 
-Custom rules, blocklist entries, allowlist entries, and related preferences are saved in browser storage and can be exported/imported as JSON. When these settings change, the detection cache is invalidated so the current dataset is reevaluated.
+| Option | Implemented behaviour |
+|---|---|
+| Custom rules | Add a named keyword or JavaScript-compatible regular-expression pattern, set high / medium / low severity, test it against the current filtered or loaded events, and apply it. The rule examines the event action and raw event text. |
+| IOC blocklist | Import IPs, domains, URLs, or hashes. Events matching imported indicators receive a known-bad IOC finding. |
+| Allowlist | Add known-good IPs, actors/users, and extracted indicators to reduce noise from trusted activity. Allowlist evaluation precedes blocklist evaluation, so overlapping entries should be reviewed carefully. |
+| YARA-subset rules | Parse supported string and regex declarations with simple any/all/N-of conditions. This is not a full YARA engine; hex strings and PE modules are unsupported. |
+| Asset criticality | Assign a 1–10 criticality value to a hostname or IP for investigation prioritisation context. |
 
-This is user-controlled customization, not automatic learning. The project does not make a new rule trustworthy merely because it was added; the analyst must test and review the rule and its false-positive impact.
+The user can test a proposed custom rule before adding it. Custom rules, IOC blocklist entries, allowlist entries, analyst memory, and asset criticality are saved in browser local storage. The JSON **Export rules & IOCs** file contains custom rules, blocklist, allowlist, and asset criticality. Imported preferences are merged with the existing saved configuration. YARA-subset text is preserved as part of saved case data rather than the quick preferences export.
+
+These controls are user-managed configuration, not automatic learning. An analyst must validate the rule logic, indicator source, and false-positive impact. A blocklist match indicates a match to an imported indicator; it does not independently prove malicious intent or compromise.
+
+## 4. What I did during validation
 
 1. Built and refined parsers for multiple event formats and vendor-specific field layouts.
 2. Tested source normalization against labelled lab SIEM data and log formats from Wazuh and Sentinel.
