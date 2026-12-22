@@ -15,8 +15,8 @@ The project was also cross-validated against a separate set of 2,000 sample AWS 
 | Project | CloudLog |
 | Owner | Praharsh Kumar |
 | Source repository | [praharshkumar23/CloudLog](https://github.com/praharshkumar23/CloudLog) |
-| Main application | Single-file browser application, \`index.html\` |
-| Source code | Modular JavaScript under \`src/\` |
+| Main application | Single-file browser application, `index.html` |
+| Source code | Modular JavaScript under `src/` |
 | Test framework | Node-based test scripts and regression harnesses |
 | Primary references | [Complete project record](https://github.com/praharshkumar23/CloudLog/blob/main/docs/PROJECT-RECORD.md), [Detection guide](https://github.com/praharshkumar23/CloudLog/blob/main/docs/DETECTION.md) |
 | Cloud validation | 2,000 sample AWS GuardDuty findings cross-checked against the related Splunk project |
@@ -46,6 +46,14 @@ The project records:
 
 ## 4. What I did during validation
 
+### Analyst-configurable detection options
+
+I also documented CloudLog's analyst-specific configuration options. A user can add named keyword or regular-expression rules, test them against the loaded events, import an IOC blocklist, maintain an allowlist of trusted entities, and add supported YARA-subset rules. These options allow detection logic to be tuned to the user's own environment and log sources.
+
+Custom rules, blocklist entries, allowlist entries, and related preferences are saved in browser storage and can be exported/imported as JSON. When these settings change, the detection cache is invalidated so the current dataset is reevaluated.
+
+This is user-controlled customization, not automatic learning. The project does not make a new rule trustworthy merely because it was added; the analyst must test and review the rule and its false-positive impact.
+
 1. Built and refined parsers for multiple event formats and vendor-specific field layouts.
 2. Tested source normalization against labelled lab SIEM data and log formats from Wazuh and Sentinel.
 3. Built and tested deterministic detection rules for authentication, endpoint, web, cloud, and other security events.
@@ -64,13 +72,13 @@ The project record describes a comparison against 2,000 sample AWS GuardDuty fin
 
 | Check | Observed result |
 |---|---|
-| Source IP | CloudLog matched the source IP extracted by the Splunk field \`service.action.remoteIpDetails.ipAddressV4\` for 2,000/2,000 findings |
+| Source IP | CloudLog matched the source IP extracted by the Splunk field `service.action.remoteIpDetails.ipAddressV4` for 2,000/2,000 findings |
 | High severity | 596 GuardDuty High findings were classified as Malicious |
 | Medium / Low severity | Classified as Suspicious |
 | Finding coverage | Brute Force, Recon, IAM abuse, Crypto/Malware/C2, and S3 categories were all detected in the documented comparison |
 | ATT&CK mapping improvement | Added GuardDuty-type-specific mappings and six regression tests |
 
-The project record says the first pass detected all five categories but did not map every category to a specific ATT&CK technique. Recon, Crypto, Backdoor/C2, S3, and IAM-abuse mappings were then added based on the GuardDuty taxonomy and guarded by the GuardDuty \`type\` field.
+The project record says the first pass detected all five categories but did not map every category to a specific ATT&CK technique. Recon, Crypto, Backdoor/C2, S3, and IAM-abuse mappings were then added based on the GuardDuty taxonomy and guarded by the GuardDuty `type` field.
 
 ### Interpretation
 
@@ -84,7 +92,7 @@ The project record documents a substantial validation and debugging cycle. The f
 
 | Issue found | Evidence / impact recorded | Fix recorded |
 |---|---|---|
-| CSV/formula-injection false positive | A bare arithmetic regex matched dates such as \`2025-04-25\` and flagged 2,861 benign \`GET /index.html\` events | Required a spreadsheet function or command rather than arithmetic alone |
+| CSV/formula-injection false positive | A bare arithmetic regex matched dates such as `2025-04-25` and flagged 2,861 benign `GET /index.html` events | Required a spreadsheet function or command rather than arithmetic alone |
 | SSH brute-force under-correlation | A real SSH log had 1,257 attempts but only 17 were initially correlated; grouping by username fragmented password spraying, and raw syslog source IP extraction was weak | Improved source-IP extraction and grouped attempts by source; the project record reports 1,190 attempts correlated across 32 IPs after the fix |
 | Timestamp gaps | Apache error-log ctime and HealthApp compact timestamps were left empty, breaking portions of timelines and time-window correlation | Added ctime and compact timestamp parsing with regression tests |
 | Over-correlation | One incident grouped 615 events across 180 distinct IPs | Added a distinct-source hub guard to reduce unrelated-source merging |
