@@ -135,6 +135,7 @@ I use a repeatable workflow to investigate activity and avoid treating every ale
 
 - Wazuh monitoring, agent telemetry, alert investigation, and dashboard searches.
 - Custom Wazuh rules and JSON event ingestion.
+- Analyst-defined keyword / regex detection rules, IOC blocklists, allowlists, and YARA-subset rules in CloudLog.
 - Suricata signatures, EVE JSON analysis, and network-alert validation.
 
 </details>
@@ -176,7 +177,7 @@ This is an evolving learning portfolio. Planned extensions include DNS-focused t
 
 ## ⚠️ Disclaimer
 
-All testing documented here was conducted in a controlled personal lab for educational and defensive cybersecurity purposes. No unauthorised systems were targeted. Indicators, IP addresses, accounts, and test events are lab artefacts unless a project explicitly states otherwise.
+Projects 01–11 were tested in controlled personal lab environments for educational and defensive cybersecurity purposes. Project 12 was validated with local test datasets and documented sample security logs, including sample AWS GuardDuty findings. No unauthorised systems were targeted. Indicators, IP addresses, accounts, and test events are lab artefacts unless a project explicitly states otherwise.
 
 ---
 
