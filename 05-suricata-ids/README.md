@@ -289,6 +289,12 @@ The HTTP server returned a `404` response, with no evidence of successful file a
 
 The exercise demonstrates the ability to develop network detection logic, validate its behaviour, investigate resulting alerts, and document findings using a SIEM workflow.
 
+## Investigation Report
+
+The detailed analyst report documents the work performed, findings, supporting evidence, issues or mistakes identified, result, disposition, and investigation limitations.
+
+[Read Investigation Report 005](./reports/investigation-report.md)
+
 ---
 
 **Portfolio owner:** Praharsh Kumar
