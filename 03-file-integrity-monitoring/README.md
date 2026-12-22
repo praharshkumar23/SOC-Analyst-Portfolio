@@ -201,6 +201,12 @@ Screenshots of the observed Wazuh alerts:
 
 **Disclaimer:** This investigation was conducted in an isolated, authorised home lab. All file operations were intentionally performed for security monitoring and detection testing.
 
+## Investigation Report
+
+The detailed analyst report documents the work performed, findings, supporting evidence, issues or mistakes identified, result, disposition, and investigation limitations.
+
+[Read Investigation Report 003](./reports/investigation-report.md)
+
 ---
 
 **Portfolio owner:** Praharsh Kumar
