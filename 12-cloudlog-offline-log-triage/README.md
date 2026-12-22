@@ -140,7 +140,11 @@ The source repository contains:
 - \`SECURITY.md\` — security model and threat assumptions.
 - \`THREAT-INTEL-SETUP.md\` — optional enrichment proxy setup.
 
-## 9. Project links
+## 9. Investigation report
+
+[Read Investigation Report 012](reports/investigation-report.md) for the build and validation work, cloud-log cross-check, bugs found and fixed, test results, and limitations.
+
+## 10. Project links
 
 - [Open CloudLog source repository](https://github.com/praharshkumar23/CloudLog)
 - [Read the complete project record](https://github.com/praharshkumar23/CloudLog/blob/main/docs/PROJECT-RECORD.md)
