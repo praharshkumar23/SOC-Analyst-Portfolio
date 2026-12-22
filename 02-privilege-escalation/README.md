@@ -148,6 +148,12 @@ Screenshots should include:
 
 ![Rule 5404 - Second screenshot](screenshots/rule_5404_2.png)
 
+## Investigation Report
+
+The detailed analyst report documents the work performed, findings, supporting evidence, issues or mistakes identified, result, disposition, and investigation limitations.
+
+[Read Investigation Report 002](./reports/investigation-report.md)
+
 ---
 
 **Portfolio owner:** Praharsh Kumar
