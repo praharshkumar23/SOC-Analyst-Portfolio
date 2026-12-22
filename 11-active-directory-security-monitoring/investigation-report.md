@@ -169,6 +169,14 @@ The custom rule is included in `project11_privileged_group.xml`.
 
 ## 8. Security assessment
 
+### Issues, mistakes, and evidence caveats
+
+The temporary test user was added to Domain Admins only to validate the detection and was removed immediately after the test. The addition and removal events are both part of the evidence; the report should not imply that the account retained privileged membership.
+
+The Finance folder screenshot demonstrates configured ACL entries, but it does not prove effective access for a Finance user. An explicit access test under a non-administrator Finance identity would be needed to validate the effective permissions.
+
+No failed Wazuh detection is documented for the two Domain Admins membership tests. The important limitation is scope: the exercise validates selected account and group events in one lab domain, not complete production IAM governance.
+
 Membership changes to `Domain Admins` can materially affect the security of an Active Directory domain. Unexpected additions may grant broad administrative privileges, while removals can also be important evidence of administrative activity or incident containment.
 
 The lab demonstrates a monitoring control that makes these changes visible in the SIEM and raises a high-severity alert for review. In a production environment, an analyst would correlate the alert with an approved change request, verify the identity and authorization of the initiator, establish whether the membership change was expected, and document any remediation.
