@@ -4,7 +4,7 @@
 
 [![Source Repository](https://img.shields.io/badge/Source-CloudLog-2563EB?style=for-the-badge&logo=github)](https://github.com/praharshkumar23/CloudLog)
 [![Mode](https://img.shields.io/badge/Mode-Offline--first-16A34A?style=for-the-badge)](https://github.com/praharshkumar23/CloudLog)
-[![Testing](https://img.shields.io/badge/Testing-383%2B_assertions-7C3AED?style=for-the-badge)](https://github.com/praharshkumar23/CloudLog/tree/main/tests)
+[![Testing](https://img.shields.io/badge/Tests-Node_CI-7C3AED?style=for-the-badge)](https://github.com/praharshkumar23/CloudLog/actions/workflows/ci.yml)
 
 **A local-first tool for parsing, triaging, correlating, and investigating security logs.**
 
@@ -85,7 +85,7 @@ These options are **user-controlled**. They do not mean CloudLog automatically l
 5. Click **Test** to see how many events in the current filtered dataset (or loaded dataset when no filter is active) match the pattern.
 6. Click **Add rule** to save and apply it to the current data.
 
-The custom rule checks the event's action and raw event text. It is not a full field-based rule builder. Test the rule against both expected matches and benign events before relying on it.
+The custom rule checks the event's action and raw event text. It is not a full field-based rule builder. Custom regexes are not protected by a reliable execution timeout or complexity bound, so use simple trusted patterns and do not import regex rules from untrusted sources without review. Test the rule against both expected matches and benign events before relying on it.
 
 #### How a user can import their own intelligence
 
@@ -197,8 +197,10 @@ CloudLog provides investigative leads. The analyst must verify them against the 
 
 ## 9. Project documentation and source
 
-The original CloudLog technical write-up is included under [docs/](docs/README.md):
+The CloudLog documentation snapshot is included under [docs/](docs/README.md):
 
+- [Analyst User Guide — workflow, custom rules, IOCs, YARA subset, saved cases, and privacy](docs/USER-GUIDE.md)
+- [Engineering & Investigation Report — build, validation, defects, outcomes, and open gaps](docs/ENGINEERING-REPORT.md)
 - [Complete Project Record — implementation, tests, bugs, and fixes](docs/PROJECT-RECORD.md)
 - [Detection architecture and evaluation](docs/DETECTION.md)
 - [Security model](docs/SECURITY.md)
