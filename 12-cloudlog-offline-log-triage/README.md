@@ -148,7 +148,9 @@ The original project record documents these test layers:
 | Web Worker parity | 7 checks | Worker output matched the synchronous engine in the Node test harness |
 | Multi-log regression | 13 logs in the documented sweep; 0 crashes / exceptions | Parsing, detection, correlation, and aggregation completed on the tested files |
 
-The 960-case attack/evasion corpus is authored test data. Its result is a regression-coverage figure, not a claim of 100% accuracy against unknown attacks.
+The **383-assertion development battery, 960-case corpus, parser fuzzing, and 13-log sweep are historical results** recorded in the project record; their original harnesses/data are not all included in the current public repository. Do not present them as tests that run on every push.
+
+The current repository CI runs `build.js --check`, the 31-check per-rule regression suite, seven Worker parity checks, detection smoke tests, and an optional accuracy script. The labeled accuracy dataset is not committed, so the accuracy step can skip. A green CI run therefore does not establish a fresh precision/recall result. The 960-case attack/evasion corpus is authored test data and is not a claim of 100% accuracy against unknown attacks.
 
 ## 6. Bugs found and fixes recorded
 
