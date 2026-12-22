@@ -58,6 +58,14 @@ Each project links to its own documentation, including the lab setup, test proce
 | **10** | [Windows Incident Response and Forensics](10-windows-incident-response-forensics/README.md) | PowerShell logging, endpoint telemetry validation, and timeline analysis | Sysmon Event ID **1**; PowerShell Event ID **4104**; Wazuh Rule **92027** |
 | **11** | [Active Directory Security Monitoring](11-active-directory-security-monitoring/README.md) | Identity lifecycle, group-membership auditing, and privileged-group monitoring | Event IDs **4720**, **4722**, **4738**, **4726**, **4728**, and **4729**; Rule **100501** |
 
+
+## 📑 Investigation reports
+
+The project guides describe the lab setup, detection logic, and technical implementation. The separate investigation reports focus on the analyst's work: **what I did, what the evidence showed, issues or mistakes identified, the result and disposition, and the limits of the investigation**.
+
+[Browse all 11 investigation reports](reports/README.md)
+
+
 ## 🏗️ Home lab architecture
 
 The following diagram shows the high-level telemetry flow used across the lab. Individual project documentation contains the exact topology, monitored interfaces, host addresses, and log sources used for that investigation.
