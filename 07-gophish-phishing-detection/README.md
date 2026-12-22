@@ -122,6 +122,12 @@ These are behavioural references for the simulation, not evidence of a real atta
 - MITRE ATT&CK mapping
 - Evidence preservation and incident documentation
 
+## Investigation Report
+
+The detailed analyst report documents the work performed, findings, supporting evidence, issues or mistakes identified, result, disposition, and investigation limitations.
+
+[Read Investigation Report 007](./reports/investigation-report.md)
+
 ---
 
 **Portfolio owner:** Praharsh Kumar
