@@ -71,6 +71,12 @@ The Kali address is used to validate matching against real lab SSH traffic.
 
 ## 8. Limitations
 
+### IOC handling and analyst caveats
+
+The IOC values in this exercise are controlled test indicators. The address `198.51.100.23` is reserved for documentation and testing, while `192.168.56.1` is the Kali lab endpoint. Neither is presented as confirmed malicious infrastructure.
+
+A matching source IP demonstrates that the custom CDB lookup and Wazuh rule worked. It does not independently establish reputation, malicious intent, or compromise. A production workflow would need indicator provenance, freshness, confidence, and independent enrichment before assigning threat status.
+
 - The IOC entries are controlled test indicators, not verified threat-intelligence feed data.
 - A source-IP match alone does not establish malicious intent or compromise.
 - No credential collection or external attack was performed.
