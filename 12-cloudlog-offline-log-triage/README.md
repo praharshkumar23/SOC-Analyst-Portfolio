@@ -26,7 +26,7 @@ The tool detects the input format, normalizes fields into a common event model, 
 
 ## 2. What I built
 
-The application is delivered as a self-contained \`index.html\`, with modular JavaScript source under \`src/\`. It is designed to run locally from \`file://\` without a required server or third-party runtime dependency.
+The application is delivered as a self-contained `index.html`, with modular JavaScript source under `src/`. It is designed to run locally from `file://` without a required server or third-party runtime dependency.
 
 ### Input parsing and normalization
 
@@ -36,11 +36,25 @@ The project record documents support for:
 - CSV and TSV.
 - Syslog (BSD and RFC5424), CEF, Apache/CLF, and logfmt/key-value.
 - Native handling for AWS GuardDuty, Zeek, Windows/Sysmon, and SIEM exports such as Splunk, Wazuh, and Sentinel.
-- Classic libpcap \`.pcap\` / \`.cap\` parsing.
+- Classic libpcap `.pcap` / `.cap` parsing.
 
 Source-specific fields are mapped to a common event structure so that events can be searched and correlated across formats.
 
 ### Detection and investigation capabilities
+
+### Analyst-specific customization: bring your own rules and IOCs
+
+CloudLog includes optional controls that let each analyst tune triage for their own environment instead of relying only on the built-in detections.
+
+- **Custom detection rules:** Add a named keyword or regular-expression rule, choose its severity, test it against the currently loaded events, then save it. Rules can be edited by removing and recreating them.
+- **IOC blocklist:** Import known-bad IP addresses, domains, URLs, or file hashes. Matching events are surfaced as known-bad IOC matches.
+- **Allowlist:** Add trusted IPs, users/actors, domains, URLs, or hashes to mark known-good activity and reduce avoidable noise.
+- **YARA-subset rules:** Add supported string/regular-expression rules and conditions. This is a limited YARA-style subset, not a full YARA engine.
+- **Reuse settings:** Custom rules, blocklist entries, allowlist entries, and related analyst preferences are saved locally in the browser. The preferences can also be exported and imported as JSON for reuse.
+
+After a rule or list is changed, CloudLog invalidates its detection cache and reevaluates the loaded events. This makes the tool adaptable to different networks, log sources, and SOC requirements.
+
+These are **analyst-managed options**, not automatic learning. The analyst remains responsible for validating rule logic, indicator provenance, severity, and false-positive behaviour before relying on the results.
 
 - Deterministic, explainable rule-based detection mapped to MITRE ATT&CK.
 - Raw web-payload signatures and normalization intended to identify common encoding/evasion variants.
@@ -59,7 +73,7 @@ This was a sample-data validation of the GuardDuty parser and mapping logic. It 
 
 | Validation area | Recorded result |
 |---|---|
-| Source-IP extraction | Exact match with the Splunk field \`service.action.remoteIpDetails.ipAddressV4\` for 2,000/2,000 findings |
+| Source-IP extraction | Exact match with the Splunk field `service.action.remoteIpDetails.ipAddressV4` for 2,000/2,000 findings |
 | GuardDuty High severity | 596 findings classified as Malicious, matching the source severity category |
 | Medium / Low severity | Classified as Suspicious |
 | Finding categories reviewed | Brute Force, Recon, IAM abuse, Crypto/Malware/C2, and S3 |
@@ -75,9 +89,9 @@ The project record documents these category mappings:
 | S3 data access | T1530 |
 | IAM abuse / valid-account context | T1078 |
 
-The initial cross-check showed that some categories were detected by source severity but did not yet map to a specific technique. The GuardDuty taxonomy mapping was added and gated on the GuardDuty \`type\` field. The project record reports that six regression tests were added for this mapping.
+The initial cross-check showed that some categories were detected by source severity but did not yet map to a specific technique. The GuardDuty taxonomy mapping was added and gated on the GuardDuty `type` field. The project record reports that six regression tests were added for this mapping.
 
-> **Interpretation:** The GuardDuty source's own \`type\` and \`severity\` fields were used as validation references, and CloudLog's rules partly consume those fields. The 2,000/2,000 result therefore demonstrates parsing consistency and agreement with the source labels; it is not an independent measurement of real-world detection accuracy.
+> **Interpretation:** The GuardDuty source's own `type` and `severity` fields were used as validation references, and CloudLog's rules partly consume those fields. The 2,000/2,000 result therefore demonstrates parsing consistency and agreement with the source labels; it is not an independent measurement of real-world detection accuracy.
 
 ## 4. What I tested
 
@@ -100,7 +114,7 @@ Testing on public log samples and adversarial inputs exposed issues that were th
 
 | Issue found | Why it mattered | Change recorded |
 |---|---|---|
-| CSV/formula-injection false positive | A broad arithmetic pattern treated dates such as \`2025-04-25\` as spreadsheet payloads and flagged 2,861 benign \`GET /index.html\` events | Tightened the rule to require a spreadsheet function or command |
+| CSV/formula-injection false positive | A broad arithmetic pattern treated dates such as `2025-04-25` as spreadsheet payloads and flagged 2,861 benign `GET /index.html` events | Tightened the rule to require a spreadsheet function or command |
 | SSH brute-force under-correlation | 1,257 attempts produced only 17 correlated events because grouping by username fragmented password-spray activity and source IP extraction was incomplete | Improved source-IP extraction and correlation; the record reports 1,190 attempts correlated across 32 IPs after the fix |
 | Timestamp parsing gaps | Apache error-log ctime and HealthApp compact timestamps were not being parsed, weakening timelines and time-window correlation | Added the missing timestamp formats and regression tests |
 | Incident over-correlation | One cluster combined 615 events across 180 distinct IPs | Added a distinct-source hub guard to reduce unrelated-source merging |
@@ -132,13 +146,13 @@ The [complete project record](https://github.com/praharshkumar23/CloudLog/blob/m
 
 The source repository contains:
 
-- \`index.html\` — the single-file deployable application.
-- \`src/\` — modular JavaScript source.
-- \`tests/\` — detection, regression, worker, and accuracy-evaluation scripts.
-- \`docs/PROJECT-RECORD.md\` — detailed development, testing, bugs found, and fixes.
-- \`docs/DETECTION.md\` — detection architecture, evaluation methodology, and limitations.
-- \`SECURITY.md\` — security model and threat assumptions.
-- \`THREAT-INTEL-SETUP.md\` — optional enrichment proxy setup.
+- `index.html` — the single-file deployable application.
+- `src/` — modular JavaScript source.
+- `tests/` — detection, regression, worker, and accuracy-evaluation scripts.
+- `docs/PROJECT-RECORD.md` — detailed development, testing, bugs found, and fixes.
+- `docs/DETECTION.md` — detection architecture, evaluation methodology, and limitations.
+- `SECURITY.md` — security model and threat assumptions.
+- `THREAT-INTEL-SETUP.md` — optional enrichment proxy setup.
 
 ## 9. Investigation report
 
