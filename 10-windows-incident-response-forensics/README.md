@@ -161,6 +161,12 @@ The missing PowerShell Operational collection configuration was identified and c
 **Environment:** Controlled personal SOC lab  
 **Purpose:** Defensive cybersecurity learning and practical SOC investigation.
 
+## Investigation Report
+
+The detailed analyst report documents the work performed, findings, supporting evidence, issues or mistakes identified, result, disposition, and investigation limitations.
+
+[Read Incident Investigation Report 010](./investigation/incident-report.md)
+
 ---
 
 **Portfolio owner:** Praharsh Kumar
