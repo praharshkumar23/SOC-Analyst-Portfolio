@@ -3,7 +3,7 @@
 **Author:** Praharsh Kumar  
 **Repository:** [SOC Analyst Portfolio](https://github.com/praharshkumar23/SOC-Analyst-Portfolio)
 
-This directory provides a central entry point to the investigation reports for all 11 projects. The project READMEs explain the lab setup and implementation; the reports focus on the analyst's work, evidence, findings, troubleshooting or mistakes, result, disposition, and limitations.
+This directory provides a central entry point to the investigation reports for all 12 projects. The project READMEs explain the lab setup and implementation; the reports focus on the analyst's work, evidence, findings, troubleshooting or mistakes, result, disposition, and limitations.
 
 > **Evidence standard:** Reports use only observations documented in the project files and retained evidence. A detection is not automatically proof of compromise. Where no technical mistake or failed test was recorded, the report says so rather than inventing one. Where a test exposed a coverage gap or attribution limitation, it is documented explicitly.
 
@@ -22,6 +22,7 @@ This directory provides a central entry point to the investigation reports for a
 | 09 | Windows Security Event Log Monitoring | [Investigation Report 009](../09-windows-security-event-monitoring/reports/investigation-report.md) |
 | 10 | Windows Incident Response and Forensics | [Incident Investigation Report 010](../10-windows-incident-response-forensics/investigation/incident-report.md) |
 | 11 | Active Directory Security Monitoring | [Investigation Report 011](../11-active-directory-security-monitoring/investigation-report.md) |
+| 12 | CloudLog — Offline Security Log Triage | [Investigation Report 012](../12-cloudlog-offline-log-triage/reports/investigation-report.md) |
 
 ## What each report documents
 
@@ -31,6 +32,8 @@ This directory provides a central entry point to the investigation reports for a
 4. **Result and disposition:** what was detected and what the evidence supports.
 5. **Recommended SOC follow-up:** practical analyst actions based on the observed activity.
 6. **Limitations:** what the lab evidence does not prove.
+
+Project 12 is a software and detection-engineering investigation rather than a traditional endpoint lab. Its cloud validation uses sample AWS GuardDuty findings; it does not represent a live AWS deployment.
 
 ## Important distinctions
 
